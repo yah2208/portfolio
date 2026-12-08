@@ -8,6 +8,8 @@
   --bs-success-bg-subtle: #d8e8d5;
   --bs-success-text-emphasis: #35634f;
   --bs-warning-bg-subtle: #f5ecde;
+  --bs-dark: #244837;
+  --bs-dark-rgb: 36, 72, 55;
 }
 
 .btn-primary {
