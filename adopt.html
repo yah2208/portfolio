@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse pets available for adoption at Animal Shelter">
+    <title>Adopt a Pet | Animal Shelter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+  </head>
+  <body>
+    <!-- shared header reused from home with adopt set as the current page -->
+    <header class="border-bottom">
+      <nav class="navbar container py-2" aria-label="Main navigation">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-success-emphasis fw-bold" href="index.html#home">
+          <img src="images/animal-shelter-logo.png" width="35" height="23" alt="">
+          <span>Animal Shelter</span>
+        </a>
+        <div class="navbar-nav mx-auto d-flex flex-row flex-wrap justify-content-center gap-2">
+          <a class="nav-link" href="index.html#home">Home</a>
+          <a class="nav-link active border-bottom border-success text-success-emphasis" href="adopt.html" aria-current="page">Adopt</a>
+          <a class="nav-link" href="index.html#adoption-process">Get Involved</a>
+          <a class="nav-link" href="index.html#about">About</a>
+          <a class="nav-link" href="index.html#contact">Contact</a>
+        </div>
+        <a class="btn btn-sm btn-primary" href="index.html#contact">
+          <i class="bi bi-heart" aria-hidden="true"></i>
+          Donate
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="pet-list" class="py-4" aria-labelledby="page-title">
+        <div class="container">
+          <!-- breadcrumb links show where this page sits in the shelter site -->
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb small mb-3">
+              <li class="breadcrumb-item"><a class="link-success-emphasis" href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Adopt a Pet</li>
+            </ol>
+          </nav>
+          <p class="small text-uppercase fw-bold text-success-emphasis mb-1">24 pets waiting</p>
+          <h1 id="page-title" class="display-6 fw-bold mb-1">Adopt a Pet</h1>
+          <p class="text-secondary mb-4">Every pet is vet-checked, vaccinated, and microchipped. Find the one that fits your life.</p>
+
+          <div class="row g-4">
+            <aside class="col-12 col-md-3" aria-labelledby="filter-title">
+              <!-- filter panel groups related choices before the pet cards -->
+              <form id="pet-filters" class="border rounded-3 p-3">
+                <h2 id="filter-title" class="h6 fw-bold mb-3">Filter Pets</h2>
+                <!-- search helps visitors find a pet by name or breed -->
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold mb-1" for="pet-search">Search</label>
+                  <input class="form-control form-control-sm" id="pet-search" name="search" type="search" placeholder="Name or breed">
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold mb-1" for="pet-species">Species</label>
+                  <select class="form-select form-select-sm" id="pet-species" name="species">
+                    <option value="any">Any</option>
+                    <option value="dog">Dog</option>
+                    <option value="cat">Cat</option>
+                    <option value="rabbit">Rabbit</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold mb-1" for="pet-age">Age</label>
+                  <select class="form-select form-select-sm" id="pet-age" name="age">
+                    <option value="any">Any age</option>
+                    <option value="young">Under 1 year</option>
+                    <option value="adult">1 to 3 years</option>
+                    <option value="senior">4 years and up</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold mb-1" for="pet-size">Size</label>
+                  <select class="form-select form-select-sm" id="pet-size" name="size">
+                    <option value="any">Any size</option>
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold mb-1" for="pet-gender">Gender</label>
+                  <select class="form-select form-select-sm" id="pet-gender" name="gender">
+                    <option value="any">Any</option>
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                  </select>
+                </div>
+                <button class="btn btn-sm btn-primary w-100" type="button">Apply Filters</button>
+                <button class="btn btn-link btn-sm text-success-emphasis px-0 mt-2" type="reset">Reset</button>
+              </form>
+            </aside>
+
+            <div class="col-12 col-md-9">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <p id="pet-count" class="small mb-0" aria-live="polite">Showing 6 sample pets</p>
+                <div class="d-flex align-items-center gap-2">
+                  <label class="small text-secondary" for="pet-sort">Sort by</label>
+                  <!-- sort choices stay beside the result count instead of taking filter space -->
+                  <select class="form-select form-select-sm w-auto" id="pet-sort" aria-label="Sort pets">
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="name">Name</option>
+                  </select>
+                </div>
+              </div>
+              <!-- repeated pet card pattern makes names and care details easy to compare -->
+              <div id="pet-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+                <div class="col">
+                  <article class="card h-100 rounded-3 overflow-hidden">
+                    <div class="ratio ratio-4x3">
+                      <img class="object-fit-cover" src="images/golden-retriever.png" alt="Bella the golden retriever sitting in a garden">
+                      <div class="position-absolute top-0 start-0 d-flex justify-content-between align-items-start p-2 w-100">
+                        <span class="badge rounded-pill bg-white text-success-emphasis">Good with kids</span>
+                        <button class="btn btn-light btn-sm rounded-circle p-1 lh-1 text-success-emphasis" type="button" aria-label="Save Bella">
+                          <i class="bi bi-heart" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body p-2">
+                      <h2 class="h6 fw-bold mb-1">Bella</h2>
+                      <div class="d-flex flex-wrap gap-1">
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Dog</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">2 yrs</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Medium</span>
+                      </div>
+                      <p class="small text-secondary text-truncate my-1">Golden mix · loves fetch &amp; kids</p>
+                      <a class="btn btn-sm btn-primary w-100 py-1" href="#adoption-process">Meet Bella</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card h-100 rounded-3 overflow-hidden">
+                    <div class="ratio ratio-4x3">
+                      <img class="object-fit-cover" src="images/cat-sitting.png" alt="Milo the ginger cat sitting at home">
+                      <div class="position-absolute top-0 start-0 d-flex justify-content-between align-items-start p-2 w-100">
+                        <span class="badge rounded-pill bg-white text-success-emphasis">New arrival</span>
+                        <button class="btn btn-light btn-sm rounded-circle p-1 lh-1 text-success-emphasis" type="button" aria-label="Save Milo">
+                          <i class="bi bi-heart" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body p-2">
+                      <h2 class="h6 fw-bold mb-1">Milo</h2>
+                      <div class="d-flex flex-wrap gap-1">
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Cat</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">1 yr</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Small</span>
+                      </div>
+                      <p class="small text-secondary text-truncate my-1">Calm lap cat · litter trained</p>
+                      <a class="btn btn-sm btn-primary w-100 py-1" href="#adoption-process">Meet Milo</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card h-100 rounded-3 overflow-hidden">
+                    <div class="ratio ratio-4x3">
+                      <img class="object-fit-cover" src="images/dog-closeup.png" alt="Luna the golden dog looking toward the camera">
+                      <div class="position-absolute top-0 start-0 d-flex justify-content-end align-items-start p-2 w-100">
+                        <button class="btn btn-light btn-sm rounded-circle p-1 lh-1 text-success-emphasis" type="button" aria-label="Save Luna">
+                          <i class="bi bi-heart" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body p-2">
+                      <h2 class="h6 fw-bold mb-1">Luna</h2>
+                      <div class="d-flex flex-wrap gap-1">
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Dog</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">3 yrs</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Medium</span>
+                      </div>
+                      <p class="small text-secondary text-truncate my-1">Gentle, house-trained, leash-ready</p>
+                      <a class="btn btn-sm btn-primary w-100 py-1" href="#adoption-process">Meet Luna</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card h-100 rounded-3 overflow-hidden">
+                    <div class="ratio ratio-4x3">
+                      <img class="object-fit-cover" src="images/rabbit-portrait.png" alt="Oliver the lop rabbit resting comfortably">
+                      <div class="position-absolute top-0 start-0 d-flex justify-content-between align-items-start p-2 w-100">
+                        <span class="badge rounded-pill bg-white text-success-emphasis">Good with kids</span>
+                        <button class="btn btn-light btn-sm rounded-circle p-1 lh-1 text-success-emphasis" type="button" aria-label="Save Oliver">
+                          <i class="bi bi-heart" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body p-2">
+                      <h2 class="h6 fw-bold mb-1">Oliver</h2>
+                      <div class="d-flex flex-wrap gap-1">
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Rabbit</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">1 yr</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Small</span>
+                      </div>
+                      <p class="small text-secondary text-truncate my-1">Curious, quiet, great for apartments</p>
+                      <a class="btn btn-sm btn-primary w-100 py-1" href="#adoption-process">Meet Oliver</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card h-100 rounded-3 overflow-hidden">
+                    <div class="ratio ratio-4x3">
+                      <img class="object-fit-cover" src="images/dog-owner-at-home.png" alt="Daisy greeting a person at home">
+                      <div class="position-absolute top-0 start-0 d-flex justify-content-end align-items-start p-2 w-100">
+                        <button class="btn btn-light btn-sm rounded-circle p-1 lh-1 text-success-emphasis" type="button" aria-label="Save Daisy">
+                          <i class="bi bi-heart" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body p-2">
+                      <h2 class="h6 fw-bold mb-1">Daisy</h2>
+                      <div class="d-flex flex-wrap gap-1">
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Dog</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">4 yrs</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Large</span>
+                      </div>
+                      <p class="small text-secondary text-truncate my-1">Big cuddler · best as only dog</p>
+                      <a class="btn btn-sm btn-primary w-100 py-1" href="#adoption-process">Meet Daisy</a>
+                    </div>
+                  </article>
+                </div>
+                <div class="col">
+                  <article class="card h-100 rounded-3 overflow-hidden">
+                    <div class="ratio ratio-4x3">
+                      <img class="object-fit-cover" src="images/ginger-cat-portrait.png" alt="Charlie the ginger cat looking toward the camera">
+                      <div class="position-absolute top-0 start-0 d-flex justify-content-between align-items-start p-2 w-100">
+                        <span class="badge rounded-pill bg-white text-success-emphasis">New arrival</span>
+                        <button class="btn btn-light btn-sm rounded-circle p-1 lh-1 text-success-emphasis" type="button" aria-label="Save Charlie">
+                          <i class="bi bi-heart" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="card-body p-2">
+                      <h2 class="h6 fw-bold mb-1">Charlie</h2>
+                      <div class="d-flex flex-wrap gap-1">
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Cat</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">2 yrs</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Small</span>
+                      </div>
+                      <p class="small text-secondary text-truncate my-1">Playful, gets along with other cats</p>
+                      <a class="btn btn-sm btn-primary w-100 py-1" href="#adoption-process">Meet Charlie</a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="adoption-process" class="bg-success-subtle py-5" aria-labelledby="process-title">
+        <div class="container">
+          <!-- process cards reuse the homepage steps so adoption guidance stays familiar -->
+          <p class="small text-uppercase fw-bold text-success-emphasis mb-1">Step by step</p>
+          <h2 id="process-title" class="fs-4 fw-bold mb-3">Our Adoption Process</h2>
+          <ol class="row row-cols-2 row-cols-sm-4 g-2 list-unstyled mb-3">
+            <li class="col">
+              <article class="bg-white rounded-3 p-3 h-100">
+                <span class="badge rounded-circle bg-primary p-2">1</span>
+                <h3 class="small fw-bold mt-2 mb-1">Browse Pets</h3>
+                <p class="small text-secondary mb-0">Filter by species, age, and size to find a match.</p>
+              </article>
+            </li>
+            <li class="col">
+              <article class="bg-white rounded-3 p-3 h-100">
+                <span class="badge rounded-circle bg-primary p-2">2</span>
+                <h3 class="small fw-bold mt-2 mb-1">Apply Online</h3>
+                <p class="small text-secondary mb-0">A 10 minute form and a reply within two days.</p>
+              </article>
+            </li>
+            <li class="col">
+              <article class="bg-white rounded-3 p-3 h-100">
+                <span class="badge rounded-circle bg-primary p-2">3</span>
+                <h3 class="small fw-bold mt-2 mb-1">Meet &amp; Greet</h3>
+                <p class="small text-secondary mb-0">Spend time with your pet at the shelter.</p>
+              </article>
+            </li>
+            <li class="col">
+              <article class="bg-white rounded-3 p-3 h-100">
+                <span class="badge rounded-circle bg-primary p-2">4</span>
+                <h3 class="small fw-bold mt-2 mb-1">Take Them Home</h3>
+                <p class="small text-secondary mb-0">Sign the papers and start your life together.</p>
+              </article>
+            </li>
+          </ol>
+          <a class="small fw-semibold text-success-emphasis text-decoration-none border-bottom border-success" href="#requirements">Learn About Adoption <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section id="requirements" class="bg-warning-subtle py-5" aria-labelledby="requirements-title">
+        <div class="container">
+          <p class="small text-uppercase fw-bold text-success-emphasis mb-1">Before you apply</p>
+          <h2 id="requirements-title" class="fs-4 fw-bold mb-3">What You’ll Need</h2>
+          <div class="row g-4">
+            <div class="col-12 col-md-7">
+              <!-- requirement cards make the preparation checklist easy to scan -->
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li class="bg-white rounded-3 p-3"><i class="bi bi-card-checklist text-success-emphasis me-2" aria-hidden="true"></i>Valid photo ID</li>
+                <li class="bg-white rounded-3 p-3"><i class="bi bi-house text-success-emphasis me-2" aria-hidden="true"></i>Proof of address</li>
+                <li class="bg-white rounded-3 p-3"><i class="bi bi-key text-success-emphasis me-2" aria-hidden="true"></i>Landlord approval if renting</li>
+                <li class="bg-white rounded-3 p-3"><i class="bi bi-credit-card text-success-emphasis me-2" aria-hidden="true"></i>Adoption fee covers vet care</li>
+              </ul>
+            </div>
+            <div class="col-12 col-md-5">
+              <!-- fee panel balances the checklist with clear cost ranges -->
+              <div id="fees" class="bg-success text-white rounded-3 p-3 h-100">
+                <h3 class="h6 fw-bold mb-3">Adoption Fees</h3>
+                <dl class="small mb-3">
+                  <div class="d-flex justify-content-between border-bottom border-white border-opacity-25 py-2">
+                    <dt class="fw-normal mb-0">Dogs &amp; puppies</dt><dd class="fw-bold mb-0">$250–$350</dd>
+                  </div>
+                  <div class="d-flex justify-content-between border-bottom border-white border-opacity-25 py-2">
+                    <dt class="fw-normal mb-0">Cats &amp; kittens</dt><dd class="fw-bold mb-0">$125–$175</dd>
+                  </div>
+                  <div class="d-flex justify-content-between border-bottom border-white border-opacity-25 py-2">
+                    <dt class="fw-normal mb-0">Rabbits &amp; small pets</dt><dd class="fw-bold mb-0">$40–$75</dd>
+                  </div>
+                  <div class="d-flex justify-content-between py-2">
+                    <dt class="fw-normal mb-0">Seniors 8 years and up</dt><dd class="fw-bold mb-0">$75</dd>
+                  </div>
+                </dl>
+                <a class="small fw-semibold link-light" href="#faq-title">See fee breakdown <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-12 col-md-4">
+              <p class="small text-uppercase fw-bold text-success-emphasis mb-1">FAQ</p>
+              <h2 id="faq-title" class="fs-4 fw-bold">Common Questions</h2>
+              <p class="small text-secondary">Can’t find an answer? <a class="link-success-emphasis" href="index.html#contact">Contact the shelter</a>.</p>
+            </div>
+            <div class="col-12 col-md-8">
+              <!-- faq accordion opens one answer at a time to keep the page easy to scan -->
+              <div class="accordion">
+                <details class="accordion-item" name="adoption-faq" open>
+                  <summary class="accordion-button list-unstyled">How long does the adoption process take?</summary>
+                  <div class="accordion-body small">Most adoptions are completed within three to seven days, from application to taking your pet home.</div>
+                </details>
+                <details class="accordion-item" name="adoption-faq">
+                  <summary class="accordion-button collapsed list-unstyled">Can I meet a pet before applying?</summary>
+                  <div class="accordion-body small">Yes contact the shelter to arrange a visit and meet available pets.</div>
+                </details>
+                <details class="accordion-item" name="adoption-faq">
+                  <summary class="accordion-button collapsed list-unstyled">What if a pet is not the right fit?</summary>
+                  <div class="accordion-body small">The shelter team can help you talk through the next steps and find a better match.</div>
+                </details>
+                <details class="accordion-item" name="adoption-faq">
+                  <summary class="accordion-button collapsed list-unstyled">Can families with other pets adopt?</summary>
+                  <div class="accordion-body small">Yes share details about your household so the team can help choose a suitable introduction.</div>
+                </details>
+              </div>
+            </div>
+          </div>
+          <div class="bg-warning-subtle rounded-4 p-4 text-center mt-5">
+            <!-- callout offers other ways to help when adoption is not possible right now -->
+            <h2 class="fs-4 fw-bold">Can’t Adopt Right Now?</h2>
+            <p class="small text-secondary">You can still change a pet’s life by giving your time or making a donation.</p>
+            <a class="btn btn-sm btn-primary me-2" href="index.html#adoption-process">Volunteer</a>
+            <a class="btn btn-sm bg-success-subtle text-success-emphasis" href="index.html#donation-impact">Donate</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- familiar footer markup repeats the home page  links and contact details -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <a class="d-inline-flex align-items-center gap-2 text-white text-decoration-none fw-bold" href="index.html#home">
+              <img src="images/animal-shelter-logo.png" width="35" height="23" alt="">
+              Animal Shelter
+            </a>
+            <p class="small text-white-50 mt-2">A non profit shelter helping dogs, cats, and small animals find a safe place to call home.</p>
+            <div class="d-flex gap-3" aria-label="Social media">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <h2 class="small text-uppercase fw-bold">Explore</h2>
+            <ul class="list-unstyled d-grid gap-2 small">
+              <li><a class="link-light link-underline-opacity-0" href="index.html#home">Home</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="adopt.html">Adopt a Pet</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="index.html#adoption-process">Adoption Process</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="index.html#about">About Us</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-2">
+            <h2 class="small text-uppercase fw-bold">Get Involved</h2>
+            <ul class="list-unstyled d-grid gap-2 small">
+              <li><a class="link-light link-underline-opacity-0" href="index.html#adoption-process">Volunteer</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="index.html#donation-impact">Donate</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="index.html#contact">Foster</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="index.html#contact">Events</a></li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-4">
+            <h2 class="small text-uppercase fw-bold">Contact</h2>
+            <address class="small text-white-50 mb-0">
+              <p class="mb-1">Ottawa, Ontario</p>
+              <p class="mb-1">Shelter contact details to be added</p>
+              <a class="link-light" href="mailto:hello@example.com">hello@example.com</a>
+              <p class="mt-1 mb-0">Shelter hours to be added</p>
+            </address>
+          </div>
+        </div>
+        <hr class="border-white opacity-25">
+        <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 small text-white-50">
+          <p class="mb-0">© 2026 Animal Shelter · Student project</p>
+          <p class="mb-0">Privacy · Terms · Accessibility</p>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

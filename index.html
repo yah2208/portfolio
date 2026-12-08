@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="css/main.css">
   </head>
   <body>
-    <!-- navbar and container classes keep brand menu and donate action aligned -->
+    <!-- home navigation provides the shared page links and highlights the current section -->
     <header class="border-bottom">
       <!-- flex utilities spread the navigation links across available space -->
       <nav class="navbar container py-2" aria-label="Main navigation">
@@ -20,7 +20,7 @@
         </a>
         <div class="navbar-nav mx-auto d-flex flex-row flex-wrap justify-content-center gap-2">
           <a class="nav-link active border-bottom border-success text-success-emphasis" href="#home" aria-current="page">Home</a>
-          <a class="nav-link" href="#pets">Adopt</a>
+          <a class="nav-link" href="adopt.html">Adopt</a>
           <a class="nav-link" href="#adoption-process">Get Involved</a>
           <a class="nav-link" href="#about">About</a>
           <a class="nav-link" href="#contact">Contact</a>
@@ -46,7 +46,7 @@
               <p class="small text-secondary">Explore pets available for adoption and learn how you can help through volunteering or donations.</p>
               <!-- button classes make the main choices easy to notice and tap -->
               <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-sm btn-primary" href="#pets">Adopt A Pet</a>
+                <a class="btn btn-sm btn-primary" href="adopt.html">Adopt A Pet</a>
                 <a class="btn btn-sm bg-success-subtle text-success-emphasis border-0" href="#adoption-process">Volunteer</a>
               </div>
             </div>
@@ -85,7 +85,7 @@
               <p class="small text-uppercase fw-bold text-success-emphasis mb-1">Available now</p>
               <h2 id="pets-title" class="fs-5 fw-bold mb-0">Meet Our Pets</h2>
             </div>
-            <a class="small fw-semibold text-success-emphasis text-decoration-none border-bottom border-success" href="#pets">View all 24 pets <span aria-hidden="true">→</span></a>
+            <a class="small fw-semibold text-success-emphasis text-decoration-none border-bottom border-success" href="adopt.html">View all 24 pets <span aria-hidden="true">→</span></a>
           </div>
           <!-- gallery columns show three cards on wide screens and stack them on phones -->
           <div class="row row-cols-1 row-cols-sm-3 g-2">
@@ -163,7 +163,8 @@
             </div>
           </div>
           <div class="text-center mt-3">
-            <a class="btn btn-sm border border-success text-success-emphasis px-3" href="#pets">View All Pets</a>
+             <!--add a link to the adopt buttuon-->
+            <a class="btn btn-sm border border-success text-success-emphasis px-3" href="adopt.html">View All Pets</a>
           </div>
         </div>
       </section>
@@ -224,7 +225,7 @@
                   </span>
                   <h3 class="small fw-bold">Adopt</h3>
                   <p class="small text-secondary">Open your home to a pet who is waiting for a second chance.</p>
-                  <a class="small fw-bold text-success-emphasis" href="#pets">Browse Pets <span aria-hidden="true">→</span></a>
+                  <a class="small fw-bold text-success-emphasis" href="adopt.html">Browse Pets <span aria-hidden="true">→</span></a>
                 </div>
               </article>
             </div>
@@ -348,7 +349,7 @@
       </section>
     </main>
 
-    <!-- footer columns separate shelter details from helpful site links -->
+    <!-- homepage footer sets the shared contact and navigation layout -->
     <footer class="bg-dark text-white py-4">
       <div class="container">
         <div class="row g-4">
@@ -368,7 +369,7 @@
             <h2 class="small text-uppercase fw-bold">Explore</h2>
             <ul class="list-unstyled d-grid gap-2 small">
               <li><a class="link-light link-underline-opacity-0" href="#home">Home</a></li>
-              <li><a class="link-light link-underline-opacity-0" href="#pets">Adopt a Pet</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="adopt.html">Adopt a Pet</a></li>
               <li><a class="link-light link-underline-opacity-0" href="#adoption-process">Adoption Process</a></li>
               <li><a class="link-light link-underline-opacity-0" href="#about">About Us</a></li>
             </ul>
