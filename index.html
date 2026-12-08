@@ -18,13 +18,27 @@
           <img src="images/animal-shelter-logo.png" width="35" height="23" alt="">
           <span>Animal Shelter</span>
         </a>
-        <div class="navbar-nav mx-auto d-flex flex-row flex-wrap justify-content-center gap-2">
+        <div class="navbar-nav mx-auto d-none d-md-flex flex-row flex-wrap justify-content-center gap-2">
           <a class="nav-link active border-bottom border-success text-success-emphasis" href="#home" aria-current="page">Home</a>
           <a class="nav-link" href="adopt.html">Adopt</a>
-          <a class="nav-link" href="#adoption-process">Get Involved</a>
+          <a class="nav-link" href="getinvolved.html">Get Involved</a>
           <a class="nav-link" href="#about">About</a>
           <a class="nav-link" href="#contact">Contact</a>
         </div>
+        <!-- prompt for ai keep the mobile navigation as a hamburger and use native html so it works without javascript -->
+        <details class="mobileMenu d-md-none">
+          <summary class="btn btn-sm btn-outline-success" aria-label="Open navigation menu">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
+            <span class="visually-hidden">Menu</span>
+          </summary>
+          <div class="mobileMenuLinks navbar-nav">
+            <a class="nav-link active text-success-emphasis" href="#home" aria-current="page">Home</a>
+            <a class="nav-link" href="adopt.html">Adopt</a>
+            <a class="nav-link" href="getinvolved.html">Get Involved</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#contact">Contact</a>
+          </div>
+        </details>
         <a class="btn btn-sm btn-primary" href="#contact">
           <i class="bi bi-heart" aria-hidden="true"></i>
           Donate
@@ -47,7 +61,7 @@
               <!-- button classes make the main choices easy to notice and tap -->
               <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-sm btn-primary" href="adopt.html">Adopt A Pet</a>
-                <a class="btn btn-sm bg-success-subtle text-success-emphasis border-0" href="#adoption-process">Volunteer</a>
+                <a class="btn btn-sm bg-success-subtle text-success-emphasis border-0" href="getinvolved.html#volunteer">Volunteer</a>
               </div>
             </div>
           </div>
@@ -237,7 +251,7 @@
                   </span>
                   <h3 class="small fw-bold">Volunteer</h3>
                   <p class="small text-secondary">Walk dogs, socialize cats, or help at adoption events.</p>
-                  <a class="small fw-bold text-success-emphasis" href="#adoption-process">Sign Up <span aria-hidden="true">→</span></a>
+                  <a class="small fw-bold text-success-emphasis" href="getinvolved.html#application">Sign Up <span aria-hidden="true">→</span></a>
                 </div>
               </article>
             </div>
@@ -377,10 +391,10 @@
           <div class="col-6 col-md-2">
             <h2 class="small text-uppercase fw-bold">Get Involved</h2>
             <ul class="list-unstyled d-grid gap-2 small">
-              <li><a class="link-light link-underline-opacity-0" href="#adoption-process">Volunteer</a></li>
-              <li><a class="link-light link-underline-opacity-0" href="#donation-impact">Donate</a></li>
-              <li><a class="link-light link-underline-opacity-0" href="#contact">Foster</a></li>
-              <li><a class="link-light link-underline-opacity-0" href="#contact">Events</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="getinvolved.html#volunteer">Volunteer</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="getinvolved.html#donate">Donate</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="getinvolved.html#other-ways">Foster</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="getinvolved.html#other-ways">Events</a></li>
             </ul>
           </div>
           <div class="col-12 col-md-4">

@@ -26,8 +26,40 @@
   object-fit: cover;
 }
 
+.mobileMenu {
+  position: relative;
+}
+
+.mobileMenu summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.mobileMenu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobileMenuLinks {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1020;
+  min-width: 11rem;
+  padding: 0.5rem;
+  background: white;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow);
+}
+
 @media (max-width: 575.98px) {
   .heroPhoto {
     height: 220px;
+  }
+
+  .pageBreadcrumb .breadcrumb-item:first-child,
+  .pageBreadcrumb .breadcrumb-item.active::before {
+    display: none;
   }
 }

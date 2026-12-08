@@ -17,13 +17,27 @@
           <img src="images/animal-shelter-logo.png" width="35" height="23" alt="">
           <span>Animal Shelter</span>
         </a>
-        <div class="navbar-nav mx-auto d-flex flex-row flex-wrap justify-content-center gap-2">
+        <div class="navbar-nav mx-auto d-none d-md-flex flex-row flex-wrap justify-content-center gap-2">
           <a class="nav-link" href="index.html#home">Home</a>
           <a class="nav-link active border-bottom border-success text-success-emphasis" href="adopt.html" aria-current="page">Adopt</a>
-          <a class="nav-link" href="index.html#adoption-process">Get Involved</a>
+          <a class="nav-link" href="getinvolved.html">Get Involved</a>
           <a class="nav-link" href="index.html#about">About</a>
           <a class="nav-link" href="index.html#contact">Contact</a>
         </div>
+        <!-- task for ai show this navigation as a phone sized hamburger while leaving the desktop links in place and avoid javascript -->
+        <details class="mobileMenu d-md-none">
+          <summary class="btn btn-sm btn-outline-success" aria-label="Open navigation menu">
+            <i class="bi bi-list fs-5" aria-hidden="true"></i>
+            <span class="visually-hidden">Menu</span>
+          </summary>
+          <div class="mobileMenuLinks navbar-nav">
+            <a class="nav-link" href="index.html#home">Home</a>
+            <a class="nav-link active text-success-emphasis" href="adopt.html" aria-current="page">Adopt</a>
+            <a class="nav-link" href="getinvolved.html">Get Involved</a>
+            <a class="nav-link" href="index.html#about">About</a>
+            <a class="nav-link" href="index.html#contact">Contact</a>
+          </div>
+        </details>
         <a class="btn btn-sm btn-primary" href="index.html#contact">
           <i class="bi bi-heart" aria-hidden="true"></i>
           Donate
@@ -34,9 +48,9 @@
     <main id="main-content">
       <section id="pet-list" class="py-4" aria-labelledby="page-title">
         <div class="container">
-          <!-- breadcrumb links show where this page sits in the shelter site -->
+          <!-- ai prompt show only the current breadcrumb item on phones and keep the complete path on larger screens -->
           <nav aria-label="Breadcrumb">
-            <ol class="breadcrumb small mb-3">
+            <ol class="breadcrumb pageBreadcrumb small mb-3">
               <li class="breadcrumb-item"><a class="link-success-emphasis" href="index.html">Home</a></li>
               <li class="breadcrumb-item active" aria-current="page">Adopt a Pet</li>
             </ol>
@@ -364,8 +378,8 @@
             <!-- callout offers other ways to help when adoption is not possible right now -->
             <h2 class="fs-4 fw-bold">Can’t Adopt Right Now?</h2>
             <p class="small text-secondary">You can still change a pet’s life by giving your time or making a donation.</p>
-            <a class="btn btn-sm btn-primary me-2" href="index.html#adoption-process">Volunteer</a>
-            <a class="btn btn-sm bg-success-subtle text-success-emphasis" href="index.html#donation-impact">Donate</a>
+            <a class="btn btn-sm btn-primary me-2" href="getinvolved.html#volunteer">Volunteer</a>
+            <a class="btn btn-sm bg-success-subtle text-success-emphasis" href="getinvolved.html#donate">Donate</a>
           </div>
         </div>
       </section>
@@ -399,10 +413,10 @@
           <div class="col-6 col-md-2">
             <h2 class="small text-uppercase fw-bold">Get Involved</h2>
             <ul class="list-unstyled d-grid gap-2 small">
-              <li><a class="link-light link-underline-opacity-0" href="index.html#adoption-process">Volunteer</a></li>
-              <li><a class="link-light link-underline-opacity-0" href="index.html#donation-impact">Donate</a></li>
-              <li><a class="link-light link-underline-opacity-0" href="index.html#contact">Foster</a></li>
-              <li><a class="link-light link-underline-opacity-0" href="index.html#contact">Events</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="getinvolved.html#volunteer">Volunteer</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="getinvolved.html#donate">Donate</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="getinvolved.html#other-ways">Foster</a></li>
+              <li><a class="link-light link-underline-opacity-0" href="getinvolved.html#other-ways">Events</a></li>
             </ul>
           </div>
           <div class="col-12 col-md-4">
